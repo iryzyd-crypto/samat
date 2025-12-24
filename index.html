@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UlykbekStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+    body{background:#fff;color:#111;overflow-x:hidden}
+    .header{position:fixed;top:0;left:0;width:100%;height:70px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;z-index:200;background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+    .logo{font-size:22px;font-weight:800;color:#111}
+    .nav{display:flex;gap:35px;align-items:center}
+    .nav a{text-decoration:none;font-size:16px;font-weight:600;color:#111;padding:5px 0;transition:color .3s}
+    .nav a:hover{color:#444}
+    .nav2{display:flex;align-items:center;gap:15px}
+    #author-search{border-radius:25px;border:1px solid #ccc;padding:8px 15px;font-size:14px;width:140px;transition:all .3s}
+    #author-search:focus{width:160px;outline:none;border-color:#111}
+    #author-link{text-decoration:none;font-size:15px;font-weight:600;color:#111}
+    .burger{display:none;font-size:24px;cursor:pointer;background:none;border:none;color:#111}
+    .video-section{height:100vh;position:relative;overflow:hidden}
+    .video-section img{width:100%;height:100%;object-fit:cover}
+    .hero-text{position:absolute;bottom:120px;left:60px;color:#fff;max-width:600px}
+    .hero-text h1{font-size:58px;font-weight:800;line-height:1.1;margin-bottom:15px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+    .hero-text p{margin-top:12px;font-size:20px;opacity:.9;margin-bottom:20px;font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;}
+    .carousel-container{width:100%;padding:50px 0;overflow:hidden}
+    .carousel{display:flex;gap:25px;overflow-x:auto;scroll-behavior:smooth;padding:20px 40px}
+    .carousel::-webkit-scrollbar{height:6px}
+    .carousel::-webkit-scrollbar-thumb{background:#ccc;border-radius:10px}
+    .carousel::-webkit-scrollbar-track{background:#f1f1f1}
+    .cat-card{min-width:340px;height:450px;border-radius:12px;position:relative;flex-shrink:0;cursor:pointer;overflow:hidden;transition:.3s}
+    .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .cat-card:hover{transform:scale(1.03)}
+    .cat-card:hover img{transform:scale(1.1)}
+    .second-video{margin-top:60px;height:80vh}
+    .category-section{width:100%;padding:50px 60px;text-decoration: none;}
+    .category-section h2{font-size:28px;font-weight:700;margin-bottom:35px}
+    .category-row{display:grid;grid-template-columns:repeat(3,1fr);gap:25px; }
+    .category-row a {text-decoration: none;color: black;}
+    .category-item{cursor:pointer;transition:.3s;overflow:hidden;border-radius:12px}
+    .category-item img{width:100%;height:450px;border-radius:12px;object-fit:cover;transition:transform .5s}
+    .category-item p{margin-top:15px;font-size:17px;font-weight:600;padding:0 5px}
+    .category-item:hover img{transform:scale(1.05)}
+    .category-item:hover{transform:translateY(-5px)}
+    
+    @media (max-width:1024px){
+        .header{padding:0 25px}
+        .nav{gap:25px}
+        .hero-text h1{font-size:48px}
+        .category-section{padding:40px 25px}
+        .category-row{grid-template-columns:repeat(2,1fr);gap:20px}
+        .carousel{padding:15px 25px}
+        .cat-card{min-width:280px;height:380px}
+    }
+    
+    @media (max-width:768px){
+        .header{height:60px;padding:0 20px}
+        .logo{font-size:20px}
+        .burger{display:block}
+        .nav{position:fixed;top:60px;left:0;width:100%;height:calc(100vh - 60px);background:white;flex-direction:column;align-items:flex-start;gap:0;padding:20px 0;display:none;z-index:999;overflow-y:auto}
+        .nav.active{display:flex}
+        .nav-link{display:block;padding:15px 20px;font-size:17px;width:100%}
+        .nav2{margin-left:auto;margin-right:15px}
+        #author-search{width:120px}
+        .video-section{height:85vh}
+        .hero-text{left:25px;right:25px;bottom:80px}
+        .hero-text h1{font-size:36px}
+        .hero-text p{font-size:18px}
+        .carousel-container{padding:30px 0}
+        .carousel{padding:15px 20px;gap:15px}
+        .cat-card{min-width:250px;height:330px}
+        .second-video{height:60vh;margin-top:40px}
+        .category-section{padding:30px 20px}
+        .category-section h2{font-size:24px;margin-bottom:25px}
+        .category-row{grid-template-columns:1fr;gap:20px}
+        .category-item img{height:300px}
+        .category-section{text-decoration: none;}
+    }
+    
+    @media (max-width:480px){
+        .header{padding:0 15px}
+        .logo{font-size:18px}
+        .nav2{gap:10px}
+        #author-search{width:100px;padding:6px 12px;font-size:13px}
+        #author-link{font-size:14px}
+        .burger{font-size:20px}
+        .video-section{height:75vh}
+        .hero-text{left:20px;right:20px;bottom:60px}
+        .hero-text h1{font-size:28px}
+        .hero-text p{font-size:16px}
+        .carousel{padding:10px 15px;gap:12px}
+        .cat-card{min-width:200px;height:270px}
+        .second-video{height:50vh;margin-top:30px}
+        .category-section{padding:20px 15px}
+        .category-section h2{font-size:22px;margin-bottom:20px}
+        .category-item img{height:220px}
+        .category-item p{font-size:16px}
+    }
+    
+    @media (max-width:360px){
+        .hero-text h1{font-size:24px}
+        .hero-text p{font-size:14px}
+        .cat-card{min-width:180px;height:240px}
+        #author-search{width:80px}
+    }
+    </style>
+</head>
+
+<body>
+<section class="video-section">
+    <img src="https://i.ytimg.com/vi/KoknqliXxGQ/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AHUBoAC4AOKAgwIABABGEMgWyhyMA8=&rs=AOn4CLAbPMR0tZ75R2MOigD8coJoFO6caQ" alt="Hero Background">
+    
+    <header class="header">
+        <div class="logo">UlykbekStore</div>
+        <button class="burger" id="burger"><i class="fas fa-bars"></i></button>
+        <nav class="nav" id="nav">
+            <a href="women.html" class="nav-link">Әйелдер</a>
+            <a href="baseball.html" class="nav-link">Jordan</a>
+            <a href="tennis.html" class="nav-link">Tennis</a>
+            <a href="soccer.html" class="nav-link">Soccer</a>
+            <a href="training.html" class="nav-link">Training</a>
+        </nav>
+        <div class="nav2">
+            <input type="text" id="author-search" placeholder="Іздеу...">
+            <a href="#" id="author-link">Автор</a>
+        </div>
+    </header>
+    
+    <div class="hero-text">
+        <h1>Бізбен бірге қозғалысқа</h1>
+        <p>Жаңаша көрініс, сапалы аяқ киімдер және шабыт.</p>
+    </div>
+</section>
+
+<div class="carousel-container">
+    <div class="carousel" id="carousel">
+        <a href="baseball.html" class="cat-card"><img src="Снимок экрана 2025-12-22 085853.png" alt="Baseball"></a>
+        <a href="running.html" class="cat-card"><img src="8431db76-9d37-4c08-987a-05cb358a5277.jpg" alt="Running"></a>
+        <a href="training.html" class="cat-card"><img src="50d03b93-b7dc-471e-82e7-c03d1ca697af.jpg" alt="Training"></a>
+        <div class="cat-card"><img src="2b3e06a4-669d-4905-9b4d-81be4611f82d.jpg" alt="Sports"></div>
+        <a href="soccer.html" class="cat-card"><img src="cfa0ec9f-1774-4479-9544-209398295427.jpg" alt="Soccer"></a>
+        <a href="tennis.html" class="cat-card"><img src="Снимок экрана 2025-12-22 105856.png" alt="Tennis"></a>
+    </div>
+</div>
+
+<section class="video-section second-video">
+    <img src="Снимок экрана 2025-12-24 083040.png" alt="Second Section">
+</section>
+
+<section class="category-section">
+    <h2>Shop By Category</h2>
+    <div class="category-row">
+        <a href="baseball.html" class="category-item"><img src="Снимок экрана 2025-12-22 091222.png" alt="Basketball"><p>Basketball</p></a>
+        <a href="running.html" class="category-item"><img src="https://avatars.mds.yandex.net/i?id=fb8f07d70fa1475693bf3631808724222c20aadc-16343258-images-thumbs&n=13" alt="Running"><p>Running</p></a>
+        <a href="training.html" class="category-item"><img src="https://avatars.mds.yandex.net/i?id=a489b847dc709c9e857fb88c17366e4a_l-9222921-images-thumbs&n=13" alt="Training"><p>Training</p></a>
+        <div class="category-item"><img src="Снимок экрана 2025-12-22 091454.png" alt="Football"><p>Football</p></div>
+        <a href="soccer.html" class="category-item"><img src="Снимок экрана 2025-12-22 091405.png" alt="Soccer"><p>Soccer</p></a>
+        <a href="baseball.html" class="category-item"><img src="https://i.pinimg.com/originals/0c/7f/70/0c7f70146a8f214bc4bd66c04e8b8081.jpg" alt="Michael Jordan"><p>Michael Jordan</p></a>
+        <a href="" class="category-item"><img src="https://avatars.mds.yandex.net/i?id=9d9ca1eee96ee597f9899e70ba37a7ca_l-5233529-images-thumbs&n=13" alt="Lebron James"><p>Lebron James</p></a>
+        <a href="baseball.html" class="category-item"><img src="https://avatars.mds.yandex.net/i?id=864ea84ed9c00d11bdb1ef92c5603b79_l-5246115-images-thumbs&n=13" alt="Kobe Bryant"><p>Kobe Bryant</p></a>
+        <a href="tennis.html" class="category-item"><img src="https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1920,c_limit/76a23159-8c72-42e8-91bb-423e943d63ad/nike-tennis.jpg" alt="Tennis"><p>Tennis</p></a>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+    const burger=document.getElementById("burger"),nav=document.getElementById("nav"),slider=document.getElementById("carousel"),searchInput=document.getElementById("author-search"),categories=document.querySelectorAll('.category-item');
+    
+    if(burger&&nav){burger.addEventListener("click",e=>{e.stopPropagation();nav.classList.toggle("active");burger.innerHTML=nav.classList.contains("active")?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>'});
+    document.addEventListener("click",e=>{if(!nav.contains(e.target)&&!burger.contains(e.target)&&nav.classList.contains("active")){nav.classList.remove("active");burger.innerHTML='<i class="fas fa-bars"></i>'}})}
+    
+    if(slider){let scrollAmount=360,autoScrollInterval;function startAutoScroll(){autoScrollInterval=setInterval(()=>{slider.scrollLeft+slider.clientWidth>=slider.scrollWidth?slider.scrollTo({left:0,behavior:"smooth"}):slider.scrollBy({left:scrollAmount,behavior:"smooth"})},3500)}
+    function stopAutoScroll(){clearInterval(autoScrollInterval)}startAutoScroll();slider.addEventListener("mouseenter",stopAutoScroll);slider.addEventListener("mouseleave",startAutoScroll);
+    let startX=0,isDragging=false;slider.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;isDragging=true;stopAutoScroll()});slider.addEventListener("touchend",e=>{if(!isDragging)return;let endX=e.changedTouches[0].clientX;startX-endX>50?slider.scrollBy({left:scrollAmount,behavior:"smooth"}):endX-startX>50&&slider.scrollBy({left:-scrollAmount,behavior:"smooth"});isDragging=false;setTimeout(startAutoScroll,3000)});
+    function updateScrollAmount(){scrollAmount=window.innerWidth<=480?220:window.innerWidth<=768?260:360}updateScrollAmount();window.addEventListener("resize",updateScrollAmount)}
+    
+    if(searchInput&&categories.length){searchInput.addEventListener('input',()=>{const value=searchInput.value.toLowerCase().trim();if(value===""){categories.forEach(cat=>cat.style.display="block");return}
+    let found=false;categories.forEach(cat=>{const text=cat.querySelector('p').textContent.toLowerCase();text.includes(value)?(cat.style.display="block",found=true):cat.style.display="none"});const existingMessage=document.getElementById("no-results-message");if(!found&&!existingMessage){const message=document.createElement("div");message.id="no-results-message";message.textContent="Ештеңе табылмады";message.style.cssText="text-align:center;padding:40px;font-size:18px;color:#666;grid-column:1/-1";document.querySelector(".category-row")&&document.querySelector(".category-row").appendChild(message)}else if(found&&existingMessage)existingMessage.remove()})}
+    
+    document.querySelectorAll('.nav a').forEach(link=>{link.addEventListener('click',()=>{window.innerWidth<=768&&nav.classList.contains("active")&&(nav.classList.remove("active"),burger.innerHTML='<i class="fas fa-bars"></i>')})});
+    window.addEventListener("resize",()=>{if(window.innerWidth>768){nav&&nav.classList.remove("active");burger&&(burger.innerHTML='<i class="fas fa-bars"></i>')}})
+})
+</script>
+
+</body>
+</html>

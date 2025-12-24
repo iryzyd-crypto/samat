@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nike Running</title>
+
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+.hero{
+height:320px;
+background:url("assets/running-bg.jpg") center/cover no-repeat;
+display:flex;
+align-items:center;
+padding:50px
+}
+.hero h1{color:#000000;font-size:48px;letter-spacing:2px}
+
+.container{padding:40px 60px}
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.controls{display:flex;gap:15px}
+
+.grid{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px
+}
+
+.card{text-align:center}
+
+.card img{width:100%;background:#f5f5f5}
+
+.tag{color:#d30005;font-size:12px;font-weight:bold}
+
+.colors,.sizes{
+display:flex;
+justify-content:center;
+gap:8px;
+margin:10px 0
+}
+
+.color{
+width:18px;
+height:18px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid transparent
+}
+
+.size{
+padding:4px 8px;
+border:1px solid #ccc;
+cursor:pointer;
+font-size:13px
+}
+
+.color.active,.size.active{border-color:black}
+
+button{
+width:100%;
+padding:10px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px
+}
+
+.cart{
+position:fixed;
+top:0;
+right:-320px;
+width:300px;
+height:100%;
+background:white;
+border-left:1px solid #ddd;
+padding:20px;
+transition:.3s
+}
+.cart.open{right:0}
+
+.cart ul{list-style:none;padding:0;margin:15px 0}
+
+.cart li{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px
+}
+
+.card img{
+  width: 100%;
+  height: 250px; 
+  object-fit: cover; 
+  background:#f5f5f5;
+}
+.running {
+    position: relative;
+    top: 350px;
+   left: 50px;
+ } .running img {
+  width: 100%;    
+  max-height: 320px; 
+  object-fit: cover; 
+  display: block;}
+  
+/* --- Мобильдик адаптация --- */
+@media (max-width: 1024px) {
+  .container {
+    padding: 20px 30px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .running {
+    position: relative;
+    top: 0;
+    left: 0;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .hero {
+    padding: 30px 20px;
+    height: 250px;
+    text-align: center;
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+  .top-bar h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 20px 10px;
+    height: 200px;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+  .running img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+  }
+}
+
+
+</style>
+
+
+
+</style>
+</head>
+
+<body>
+ <div class="running"><img src="Снимок экрана 2025-12-17 114958.png" alt=""></div>
+<section class="hero"><h1>RUNNING</h1></section>
+
+<section class="container">
+
+<div class="top-bar">
+<h2>Hombre Running</h2>
+<div class="controls">
+<button id="cartBtn">🛒 0</button>
+</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img id="img1" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/692cc079-128e-4d48-b071-3c07835df1a0/NIKE+VOMERO+PLUS.png">
+<span class="tag">Lo más vendido</span>
+<h3>Vomero Plus</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/85de931f-e2cd-4b0b-83c8-9d2467c9fe7e/NIKE+VOMERO+PLUS.png',this)"></span>
+<span class="color" style="background:green" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/35d1ac42-e874-4931-b3ea-3de8b1d02037/NIKE+VOMERO+PLUS.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18471e76-40a7-4f03-9701-47e641fe99b0/NIKE+VOMERO+PLUS.png',this)"></span>
+</div>
+<strong>$180</strong>
+<button onclick="addToCart('Vomero Plus',180)">Agregar</button>
+</div>
+
+<div class="card">
+<img id="img2" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/281e3681-23a6-4637-8cde-547766d3d3a5/NIKE+VOMERO+18.png">
+<h3>Vomero 18</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/bcc74905-983b-4bf5-8417-6c187b8758c8/NIKE+VOMERO+18.png',this)"></span>
+<span class="color" style="background:green" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/30bb5825-8448-44e2-ac4c-fc06bf31f885/NIKE+VOMERO+18.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b51cbc9-1f77-4cb8-b779-aff960c3b42d/NIKE+VOMERO+18.png',this)"></span>
+</div>
+<strong>$155</strong>
+<button onclick="addToCart('Vomero 18',155)">Agregar</button>
+</div>
+
+<div class="card">
+<img id="img3" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/34c4b85a-ae5b-42b4-9201-57623bfeb685/W+AIR+ZOOM+PEGASUS+41.png">
+<h3>Pegasus</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4c211688-6234-426c-b847-e1b6e7d14b06/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+<span class="color" style="background:green" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/68e34988-93aa-4f41-9254-29c6a477a2e5/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/24230284-42bc-4c8a-9f3c-6a7d5e9aab4a/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+</div>
+<strong>$140</strong>
+<button onclick="addToCart('Pegasus',140)">Agregar</button>
+</div>
+
+<div class="card">
+<img id="img4" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png">
+<h3>Invincible</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b06a108-9092-4ede-8245-af61afb05339/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+<span class="color" style="background:green" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/2303facc-ae29-4ab1-a00a-72e8c7ecc990/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+</div>
+<strong>$190</strong>
+<button onclick="addToCart('Invincible',190)">Agregar</button>
+</div>
+
+<div class="card">
+<img id="img5" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18aaef35-370f-4cbc-8a51-856f2f0b89e0/NIKE+STRUCTURE+26.png">
+<h3>Structure</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/70195dd3-d464-4a2b-9d61-fabe0cfdd1df/NIKE+STRUCTURE+26.pngthis)"></span>
+<span class="color" style="background:green" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e88ef520-96b6-4af4-ae55-ce9c2a74f4a2/NIKE+STRUCTURE+26.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e525f0cd-a45b-44b6-a108-f7a30e685be8/NIKE+STRUCTURE+26+RUN.png',this)"></span>
+</div>
+<strong>$150</strong>
+<button onclick="addToCart('Structure',150)">Agregar</button>
+</div>
+
+<div class="card">
+<img id="img6" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/355a737b-db2d-4f8e-b6a7-8aae2b4d6be6/NIKE+AIR+WINFLO+11.png">
+<h3>React</h3>
+<div class="colors">
+<span class="color active" style="background:black" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4e38203f-af3f-4341-8d55-1b1bbc02da1c/NIKE+AIR+WINFLO+11.png',this)"></span>
+<span class="color" style="background:green" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/6ef332be-c605-47a6-9844-8bd169df4c87/NIKE+AIR+WINFLO+11.png',this)"></span>
+<span class="color" style="background:blue" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/8d375e26-33c8-4346-b279-8fb0989f1c0f/NIKE+AIR+WINFLO+11.pngg',this)"></span>
+</div>
+<strong>$130</strong>
+<button onclick="addToCart('React',130)">Agregar</button>
+</div>
+
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Carrito</h3>
+<ul id="cartItems"></ul>
+<strong>Total: $<span id="total">0</span></strong>
+</div>
+
+<script>
+let cart=[],total=0
+
+const cartBtn=document.getElementById("cartBtn")
+const cartBox=document.getElementById("cart")
+const cartItems=document.getElementById("cartItems")
+const totalEl=document.getElementById("total")
+
+cartBtn.onclick=()=>cartBox.classList.toggle("open")
+
+function addToCart(name,price){
+cart.push({name,price})
+total+=price
+renderCart()
+}
+
+function renderCart(){
+cartItems.innerHTML=""
+cart.forEach((item,i)=>{
+cartItems.innerHTML+=`<li>${item.name}<span onclick="removeItem(${i})">❌</span></li>`
+})
+totalEl.innerText=total
+cartBtn.innerText="🛒 "+cart.length
+}
+
+function removeItem(i){
+total-=cart[i].price
+cart.splice(i,1)
+renderCart()
+}
+
+function changeImg(id,src,el){
+document.getElementById(id).src=src
+el.parentElement.querySelectorAll(".color").forEach(c=>c.classList.remove("active"))
+el.classList.add("active")
+}
+</script>
+
+</body>
+</html>

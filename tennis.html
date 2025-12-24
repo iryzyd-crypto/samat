@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8" />
+<title>Nike Running</title>
+<style>
+  * {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Баннер контейнері */
+  .banner-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Баннер суреті */
+  .banner-container img.banner {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    display: block;
+  }
+
+  /* Карточкалар стилі */
+  .container {
+    padding: 40px 60px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+  .card {
+    padding: 20px 15px 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .card img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    background: #f5f5f5;
+    margin-bottom: 10px;
+  }
+  .tag {
+    color: #d30005;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .colors {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: nowrap;
+  }
+  .color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .color.active {
+    border-color: black;
+  }
+  strong {
+    display: block;
+    margin: 10px 0;
+    font-size: 18px;
+  }
+  button {
+    width: 100%;
+    padding: 10px 0;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    line-height: 1.2;
+    transition: background-color 0.3s ease;
+    box-sizing: border-box;
+  }
+  button:hover {
+    background-color: #333;
+  }
+
+  /* Cart стилі */
+  .cart {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 20px;
+    transition: .3s;
+    overflow-y: auto;
+    z-index: 999;
+  }
+  .cart.open {
+    right: 0;
+  }
+  .cart ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+  .cart li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cart li span {
+    cursor: pointer;
+    color: red;
+    font-weight: bold;
+  }
+
+  /* Media Queries */
+  @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .container { padding: 30px 20px; }
+  }
+  @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; gap: 15px; }
+      .container { padding: 20px 15px; }
+      .top-bar h2 { font-size: 20px; }
+      button { font-size: 14px; padding: 10px 0; }
+      .card img { max-height: 200px; }
+  }
+  @media (max-width: 480px) {
+      .banner-container { height: 60vh; }
+      .card img { max-height: 150px; }
+      .colors { gap: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Баннер -->
+<div class="banner-container">
+  <img class="banner" src="Снимок экрана 2025-12-22 105621.png" alt="Nike Banner" />
+</div>
+
+<section class="container">
+  <div class="top-bar">
+    <h2>Hombre Running</h2>
+    <div class="controls">
+      <button id="cartBtn">🛒 0</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Карточка 1 -->
+    <div class="card">
+      <img id="img1" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/f77b9e25-97c1-4d55-abb2-f01dab1abdcf/M+NKCT+HERITAGE+SUIT+PANT.png" alt="Vomero Plus">
+      <span class="tag">Nike Court heritage</span>
+      <h3>Nike Mercurial Vapor 16 Elite</h3>
+      <div class="colors">
+        <span class="color active" style="background:black" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/9087752a-bcbd-4bb8-b665-9f43bf386861/M+NKCT+HERITAGE+SUIT+PANT.png',this)"></span>
+      </div>
+      <strong>$180</strong>
+      <button onclick="addToCart('Vomero Plus',180)">Agregar</button>
+    </div>
+
+    <!-- Карточка 2 -->
+    <div class="card">
+      <img id="img2" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/46acdbab-394c-4bdb-9a35-9604d0136706/M+NKCT+DF+ADVTG+TOP.png" alt="Nike Metcon 10">
+      <h3>NikeCord Advantage</h3>
+      <div class="colors">
+        <span class="color active" style="background:black" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/85a7ae40-1044-4097-a9ad-6e5eb857a3e1/M+NKCT+DF+ADVTG+TOP.png',this)"></span>
+        <span class="color" style="background:blue" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/251324c6-fb59-412c-aede-6600d8cc00bf/M+NKCT+DF+ADVTG+TOP.png',this)"></span>
+      </div>
+      <strong>$155</strong>
+      <button onclick="addToCart('Nike Metcon 10',155)">Agregar</button>
+    </div>
+
+    <!-- Карточка 3 -->
+    <div class="card">
+      <img id="img3" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/80a540bb-a803-44e5-acc0-3547add4d168/U+NK+DFADV+CLUB+CAP+U+SAB+P.png" alt="Nike Free Metcon 6">
+      <h3>Nike DrifId</h3>
+      <div class="colors">
+        <span class="color active" style="background:black" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/bafebe89-e689-4493-9663-d9ccfc25da15/U+NK+DFADV+CLUB+CAP+U+SAB+P.png',this)"></span>
+        <span class="color" style="background:rgb(208, 255, 0)" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/bbf1c58a-ce29-4704-9a85-92408cec72d4/U+NK+DFADV+CLUB+CAP+U+SAB+P.png',this)"></span>
+      </div>
+      <strong>$140</strong>
+      <button onclick="addToCart('Nike Free Metcon 6',140)">Agregar</button>
+    </div>
+
+    <!-- Карточка 4 -->
+    <div class="card">
+      <img id="img4" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/03cc02a4-d8bd-4d55-b43e-20f9cb7d6fb6/M+ZOOM+VAPOR+12+CLY.png" alt="Nike Vapor12">
+      <h3>Nike Vapor12</h3>
+      <strong>$140</strong>
+      <button onclick="addToCart('Nike Vapor12',140)">Agregar</button>
+    </div>
+
+    <!-- Карточка 5 -->
+    <div class="card">
+      <img id="img5" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/c30cc9fd-e597-4b85-82f9-4f69bd396aeb/M+ZOOM+VAPOR+PRO+3+HC.png" alt="Nike Vapor Pro 3">
+      <h3>Nike Vapor Pro 3</h3>
+      <strong>$140</strong>
+      <button onclick="addToCart('Nike Vapor Pro 3',140)">Agregar</button>
+    </div>
+
+    <!-- Карточка 6 -->
+    <div class="card">
+      <img id="img6" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/2dd3baa4-909a-48de-b727-86e57ca9a0a7/M+ZOOM+VAPOR+12+HC.png" alt="Nike vapor 12">
+      <h3>Nike vapor 12</h3>
+      <strong>$140</strong>
+      <button onclick="addToCart('Nike vapor 12',140)">Agregar</button>
+    </div>
+
+   
+
+  </div>
+</section>
+
+<div class="cart" id="cart">
+  <h3>Carrito</h3>
+  <ul id="cartItems"></ul>
+  <strong>Total: $<span id="total">0</span></strong>
+</div>
+
+<script>
+  let cart = [];
+  const cartBtn = document.getElementById("cartBtn");
+  const cartBox = document.getElementById("cart");
+  const cartItems = document.getElementById("cartItems");
+  const totalEl = document.getElementById("total");
+
+  cartBtn.onclick = () => cartBox.classList.toggle("open");
+
+  function addToCart(name, price) {
+    let existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({name, price, qty: 1});
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    cartItems.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, i) => {
+      total += item.price * item.qty;
+      cartItems.innerHTML += `
+        <li>
+          ${item.name} - $${item.price} x ${item.qty} 
+          <span onclick="removeItem(${i})" title="Удалить">❌</span>
+        </li>`;
+    });
+    totalEl.innerText = total;
+    cartBtn.innerText = `🛒 ${cart.reduce((sum, item) => sum + item.qty, 0)}`;
+  }
+
+  function removeItem(i) {
+    cart.splice(i, 1);
+    renderCart();
+  }
+
+  function changeImg(id, src, el) {
+    document.getElementById(id).src = src;
+    el.parentElement.querySelectorAll(".color").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+  }
+</script>
+
+</body>
+</html>

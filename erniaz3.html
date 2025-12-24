@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="product-page">
+
+     <div class="thumbs">
+        <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e3c1f258-b087-4e02-9ab3-90f55f263a41/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png" class="thumb active" onclick="changeImage('https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e3c1f258-b087-4e02-9ab3-90f55f263a41/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png', this)">
+        <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/44519387-7752-4324-942e-a604a963cc9f/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png" class="thumb" onclick="changeImage(W+NIKE+AIR+MAX+95+BIG+BUBBLE.avif)">
+        <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/b1952d44-f5b3-4bab-937c-03400ba581c7/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png" class="thumb" onclick="changeImage('https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/b1952d44-f5b3-4bab-937c-03400ba581c7/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png', this)">
+        <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/05c8c369-363a-49dd-924b-ad4bed5398c6/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png" class="thumb" onclick="changeImage('https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/05c8c369-363a-49dd-924b-ad4bed5398c6/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png', this)">
+    </div>
+
+
+ 
+    <div class="main-image">
+        <img id="bigImage" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e3c1f258-b087-4e02-9ab3-90f55f263a41/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png">
+    </div>
+
+   
+    <div class="info">
+        <h1>Nike Air Max 95 Big Bubble SE</h1>
+        <p class="price">$200</p>
+
+        <h3>Select Size</h3>
+        <div class="sizes">
+            <button>5</button>
+            <button>5.5</button>
+            <button>6</button>
+            <button>6.5</button>
+            <button>7</button>
+            <button>7.5</button>
+            <button>8</button>
+            <button>8.5</button>
+            <button>9</button>
+            <button>9.5</button>
+            <button>10</button>
+            <button>10.5</button>
+            <button>11</button>
+            <button>11.5</button>
+            <button>12</button>
+        </div>
+
+        <button class="add-btn">Add to Bag</button>
+    </div>
+
+</div>
+
+
+
+
+</body>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #fff;
+}
+
+
+.product-page {
+    display: grid;
+    grid-template-columns: 120px 1fr 350px;
+    gap: 30px;
+    padding: 40px;
+}
+
+
+.thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.thumbs img {
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.thumbs img:hover {
+    border-color: black;
+}
+
+
+.main-image img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+
+.info h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+
+.sizes {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.sizes button {
+    padding: 10px;
+    border: 1px solid #aaa;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.sizes button:hover {
+    border-color: black;
+}
+
+
+.add-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    opacity: 0.8;
+}
+
+.sizes button {
+    padding: 10px;
+    border: 1px solid #aaa;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.sizes button:hover {
+    border-color: black;
+}
+
+
+.sizes button.active {
+    background: black;
+    color: white;
+    border-color: black;
+}
+
+</style>
+<script>
+function changeImage(img) {
+    document.getElementById("bigImage").src = img.src;
+}
+
+function changeImage(img) {
+    document.getElementById("bigImage").src = img.src;
+}
+
+const sizeButtons = document.querySelectorAll(".sizes button");
+
+sizeButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        sizeButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    });
+});
+</script>
+
+</html>
